@@ -4,349 +4,191 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Dashboard | Bank Sentral</title>
+<meta name="theme-color" content="#071a33">
+<title>Bank Sentral | Dashboard</title>
 
 <style>
-* {
-    box-sizing: border-box;
-    margin: 0;
-    padding: 0;
+*{margin:0;padding:0;box-sizing:border-box}
+
+body{
+font-family:Arial,sans-serif;
+color:#fff;
+min-height:100vh;
+background:
+radial-gradient(ellipse at 50% 0%,rgba(75,115,170,.22),transparent 55%),
+linear-gradient(145deg,#102c54,#071a33 65%,#061326);
 }
 
-body {
-    font-family: Arial, sans-serif;
-    background: #071426;
-    color: #F4F6FA;
-    min-height: 100vh;
+header{
+background:rgba(5,20,42,.85);
+border-bottom:1px solid rgba(255,255,255,.15);
+padding:15px 20px;
+display:flex;
+align-items:center;
+justify-content:space-between;
+position:relative;
 }
 
-header {
-    height: 76px;
-    background: #091B33;
-    border-bottom: 1px solid #263A53;
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    padding: 0 18px;
+.brand{display:flex;align-items:center;gap:12px}
+.logo{width:43px;height:43px;object-fit:contain}
+.brand h2{font-size:19px;letter-spacing:.4px}
+.brand p{font-size:9px;color:#9db4d3;letter-spacing:1.5px;margin-top:3px}
+
+.menu-btn{
+width:43px;height:43px;
+background:rgba(255,255,255,.08);
+border:1px solid rgba(255,255,255,.2);
+border-radius:10px;
+display:flex;flex-direction:column;
+justify-content:center;align-items:center;gap:5px;
+cursor:pointer;
+}
+.menu-btn span{
+width:19px;height:2px;
+background:white;border-radius:5px;
 }
 
-.brand {
-    display: flex;
-    align-items: center;
-    gap: 11px;
+.menu{
+display:none;
+position:absolute;
+right:20px;top:70px;
+width:220px;
+background:#0b2343;
+border:1px solid rgba(150,190,235,.25);
+border-radius:13px;
+padding:9px;
+z-index:10;
+box-shadow:0 12px 30px rgba(0,0,0,.4);
+}
+.menu.show{display:block}
+.menu a{
+display:block;padding:13px;
+color:#e8f1ff;text-decoration:none;
+font-size:14px;border-radius:8px;
+}
+.menu a:hover{background:rgba(80,145,220,.2)}
+
+.container{
+max-width:850px;
+margin:auto;
+padding:25px 18px 40px;
 }
 
-.logo-header {
-    width: 45px;
-    height: 45px;
-    object-fit: contain;
+.welcome{margin-bottom:22px}
+.welcome h1{font-size:25px;margin-bottom:6px}
+.welcome p{font-size:13px;color:#a9bdd8}
+
+.balance{
+padding:25px;
+border-radius:17px;
+background:
+radial-gradient(circle at 90% 10%,rgba(86,157,235,.3),transparent 40%),
+linear-gradient(135deg,#173e70,#0b2445 75%);
+border:1px solid rgba(160,195,235,.3);
+box-shadow:0 12px 30px rgba(0,0,0,.2);
+margin-bottom:22px;
+}
+.balance-label{font-size:13px;color:#c4d7f1}
+.balance-amount{font-size:35px;font-weight:bold;margin:12px 0}
+.balance-note{font-size:11px;color:#a9c6e8}
+.account-number{font-size:12px;color:#d8e7fa;margin-top:20px}
+
+.section-title{
+font-size:16px;
+margin:25px 0 13px;
 }
 
-.brand-name {
-    font-size: 19px;
-    font-weight: bold;
+/* BLUE BORDER ACTION BUTTONS */
+.actions{
+display:grid;
+grid-template-columns:1fr 1fr;
+gap:13px;
 }
 
-.brand-sub {
-    font-size: 9px;
-    letter-spacing: 1.2px;
-    color: #9BAEC5;
-    margin-top: 4px;
+.action{
+background:linear-gradient(145deg,#ffffff,#eaf3ff);
+color:#102c54;
+border:1.5px solid #4b91dc;
+border-radius:12px;
+padding:16px;
+text-align:center;
+text-decoration:none;
+font-weight:bold;
+font-size:14px;
+box-shadow:
+0 0 0 1px rgba(75,145,220,.12),
+0 4px 14px rgba(25,100,180,.12);
+transition:.25s;
 }
 
-/* PREMIUM MENU BUTTON */
-
-.menu-button {
-    width: 43px;
-    height: 43px;
-    background: #101F35;
-    border: 1px solid #34465E;
-    border-radius: 11px;
-    display: flex;
-    flex-direction: column;
-    justify-content: center;
-    align-items: center;
-    gap: 5px;
-    cursor: pointer;
-    transition: .2s ease;
+.action:hover{
+background:#dcecff;
+border-color:#83bdff;
+box-shadow:0 0 12px rgba(75,145,220,.3);
 }
 
-.menu-button span {
-    display: block;
-    width: 17px;
-    height: 2px;
-    background: #E8EDF5;
-    border-radius: 5px;
+.action small{
+display:block;
+font-size:11px;
+font-weight:normal;
+color:#58718f;
+margin-top:5px;
 }
 
-.menu-button:hover {
-    background: #172B46;
-    border-color: #A58B50;
+.panel{
+background:rgba(10,31,58,.82);
+border:1px solid rgba(180,200,225,.18);
+border-radius:14px;
+padding:18px;
+margin-top:13px;
 }
 
-/* DROPDOWN */
-
-.menu-panel {
-    display: none;
-    background: #0B1B30;
-    border: 1px solid #293D55;
-    border-radius: 13px;
-    padding: 9px;
-    margin: 10px 15px 0 auto;
-    max-width: 240px;
-    box-shadow: 0 12px 30px rgba(0,0,0,.35);
+.empty{
+text-align:center;
+color:#9eb3d0;
+font-size:13px;
+padding:18px 5px;
 }
 
-.menu-panel a {
-    display: block;
-    color: #E8EDF5;
-    text-decoration: none;
-    padding: 13px 12px;
-    border-radius: 8px;
-    font-size: 13px;
-    border-bottom: 1px solid #20334A;
-    transition: .2s;
+.info-row{
+display:flex;
+justify-content:space-between;
+gap:12px;
+padding:12px 0;
+border-bottom:1px solid rgba(255,255,255,.09);
+font-size:13px;
+}
+.info-row:last-child{border-bottom:0}
+.info-row span:first-child{color:#a9bdd8}
+.info-row span:last-child{text-align:right;color:#fff}
+
+.notice{
+background:rgba(38,104,173,.14);
+border:1px solid rgba(100,165,235,.25);
+border-radius:12px;
+padding:15px;
+margin-top:13px;
+font-size:12px;
+line-height:1.6;
+color:#d6e7fb;
+}
+.notice strong{
+display:block;
+color:#fff;
+margin-bottom:5px;
 }
 
-.menu-panel a:last-child {
-    border-bottom: none;
+footer{
+text-align:center;
+padding:25px 10px;
+color:#8198b7;
+font-size:11px;
+line-height:1.8;
 }
 
-.menu-panel a:hover {
-    background: #172B46;
-    color: #D8B64C;
-}
-
-/* MAIN */
-
-.container {
-    max-width: 850px;
-    margin: auto;
-    padding: 25px 17px 40px;
-}
-
-.welcome {
-    margin-bottom: 24px;
-}
-
-.welcome h2 {
-    font-size: 23px;
-    margin-bottom: 7px;
-}
-
-.muted {
-    color: #91A2B8;
-    font-size: 13px;
-}
-
-/* DEMO CARD */
-
-.demo-card {
-    position: relative;
-    overflow: hidden;
-    background: linear-gradient(125deg, #101F35, #0A1424);
-    border: 1px solid #34445A;
-    border-radius: 17px;
-    padding: 24px;
-    margin-bottom: 29px;
-    min-height: 205px;
-    box-shadow: 0 12px 30px rgba(0,0,0,.22);
-}
-
-.demo-card::after {
-    content: "";
-    position: absolute;
-    width: 230px;
-    height: 230px;
-    border: 1px solid rgba(255,255,255,.07);
-    border-radius: 50%;
-    right: -100px;
-    top: -100px;
-}
-
-.card-top {
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-    position: relative;
-    z-index: 1;
-}
-
-.card-label {
-    font-size: 11px;
-    letter-spacing: 1.5px;
-    color: #AAB8CA;
-    text-transform: uppercase;
-}
-
-.card-status {
-    font-size: 9px;
-    letter-spacing: 1px;
-    color: #D8C078;
-    border: 1px solid #665A3B;
-    border-radius: 20px;
-    padding: 5px 9px;
-}
-
-.card-balance {
-    position: relative;
-    z-index: 1;
-    margin-top: 27px;
-}
-
-.card-balance small {
-    color: #AAB8CA;
-    font-size: 12px;
-}
-
-.card-balance h1 {
-    font-size: 30px;
-    margin-top: 8px;
-    letter-spacing: .5px;
-}
-
-.card-number {
-    position: relative;
-    z-index: 1;
-    margin-top: 23px;
-    font-size: 13px;
-    letter-spacing: 3px;
-    color: #D4DCE7;
-}
-
-.card-bottom {
-    display: flex;
-    justify-content: space-between;
-    margin-top: 15px;
-    position: relative;
-    z-index: 1;
-}
-
-.card-bottom span {
-    font-size: 10px;
-    color: #91A2B8;
-    letter-spacing: 1px;
-}
-
-/* ACTIONS */
-
-.section-title {
-    font-size: 16px;
-    margin-bottom: 14px;
-}
-
-.actions {
-    display: grid;
-    grid-template-columns: 1fr 1fr;
-    gap: 13px;
-    margin-bottom: 29px;
-}
-
-.action-btn {
-    background: #0D2039;
-    color: #F4F6FA;
-    border: 1px solid #30445D;
-    border-radius: 12px;
-    padding: 19px 15px;
-    text-align: left;
-    cursor: pointer;
-    font-size: 15px;
-    font-weight: bold;
-    transition: .2s;
-}
-
-.action-btn:hover {
-    background: #142B49;
-    border-color: #A58B50;
-}
-
-.action-btn span {
-    display: block;
-    color: #91A2B8;
-    font-size: 11px;
-    font-weight: normal;
-    margin-top: 7px;
-}
-
-/* HISTORY */
-
-.panel {
-    background: #0B1B30;
-    border: 1px solid #263A53;
-    border-radius: 13px;
-    padding: 17px;
-    margin-bottom: 22px;
-}
-
-.panel h3 {
-    font-size: 14px;
-    margin-bottom: 12px;
-}
-
-.transaction {
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-    padding: 13px 0;
-    border-top: 1px solid #263A53;
-    gap: 10px;
-}
-
-.transaction-name {
-    font-size: 13px;
-    font-weight: bold;
-}
-
-.transaction-date {
-    font-size: 11px;
-    color: #91A2B8;
-    margin-top: 5px;
-}
-
-.transaction-amount {
-    font-size: 13px;
-    font-weight: bold;
-}
-
-.empty {
-    color: #91A2B8;
-    font-size: 12px;
-    padding: 12px 0 3px;
-}
-
-/* INFORMATION */
-
-.notice {
-    border: 1px solid #293D55;
-    background: #0D2038;
-    border-radius: 9px;
-    padding: 14px;
-    margin-top: 11px;
-}
-
-.notice strong {
-    font-size: 13px;
-}
-
-.notice p {
-    font-size: 12px;
-    color: #AAB8CA;
-    line-height: 1.65;
-    margin-top: 7px;
-}
-
-footer {
-    text-align: center;
-    color: #71839B;
-    font-size: 11px;
-    padding: 20px;
-    border-top: 1px solid #1D3048;
-}
-
-@media(max-width:400px) {
-    .card-balance h1 {
-        font-size: 26px;
-    }
+@media(max-width:420px){
+.welcome h1{font-size:22px}
+.balance-amount{font-size:30px}
 }
 </style>
 </head>
@@ -354,143 +196,112 @@ footer {
 <body>
 
 <header>
-    <div class="brand">
-        <img src="bs-logo-transparent.png"
-             class="logo-header"
-             alt="BS Logo">
+<div class="brand">
+<img src="bs-logo-transparent.png" class="logo" alt="BS Logo">
+<div>
+<h2>Bank Sentral</h2>
+<p>VIRTUAL FINANCIAL PLATFORM</p>
+</div>
+</div>
 
-        <div>
-            <div class="brand-name">Bank Sentral</div>
-            <div class="brand-sub">FINANCIAL PLATFORM</div>
-        </div>
-    </div>
+<button class="menu-btn" onclick="toggleMenu()" aria-label="Open menu">
+<span></span><span></span><span></span>
+</button>
 
-    <button class="menu-button"
-            onclick="toggleMenu()"
-            aria-label="Open menu">
-        <span></span>
-        <span></span>
-        <span></span>
-    </button>
-</header>
-
-<nav class="menu-panel" id="menuPanel">
-    <a href="wallet.html">Wallet</a>
-    <a href="sos-money.html">SOS Money</a>
-    <a href="company.html">Company</a>
-    <a href="vaults.html">Vaults</a>
-    <a href="management.html">Management</a>
-    <a href="settings.html">Settings / Profile</a>
-    <a href="news.html">News & Announcements</a>
+<nav class="menu" id="menu">
+<a href="wallet.html">Wallet</a>
+<a href="sos-money.html">SOS Money</a>
+<a href="company.html">Company</a>
+<a href="vaults.html">Vaults</a>
+<a href="management.html">Management</a>
+<a href="settings.html">Settings / Profile</a>
+<a href="news.html">News & Announcements</a>
 </nav>
+</header>
 
 <main class="container">
 
-    <section class="welcome">
-        <h2>Welcome to Bank Sentral</h2>
-        <p class="muted">
-            Your financial overview and account activity.
-        </p>
-    </section>
+<div class="welcome">
+<h1>Welcome to Bank Sentral</h1>
+<p>Your virtual financial dashboard.</p>
+</div>
 
-    <section class="demo-card">
+<section class="balance">
+<div class="balance-label">Demo Balance</div>
+<div class="balance-amount">KR 0.00</div>
+<div class="balance-note">KL Ringgit · Virtual Currency</div>
+<div class="account-number">Account Number: BS-USER-ID</div>
+</section>
 
-        <div class="card-top">
-            <span class="card-label">Bank Sentral</span>
-            <span class="card-status">DEMO CARD</span>
-        </div>
+<h3 class="section-title">Quick Actions</h3>
 
-        <div class="card-balance">
-            <small>Demo Balance</small>
-            <h1 id="balance">RM 0.00</h1>
-        </div>
+<div class="actions">
+<a href="transfer.html" class="action">
+Transfer
+<small>Send virtual funds</small>
+</a>
 
-        <div class="card-number">
-            BS •••• •••• 0000
-        </div>
+<a href="withdraw.html" class="action">
+Withdraw
+<small>Request a withdrawal</small>
+</a>
+</div>
 
-        <div class="card-bottom">
-            <span>VIRTUAL ACCOUNT</span>
-            <span>BANK SENTRAL</span>
-        </div>
+<h3 class="section-title">Transaction History</h3>
+<section class="panel">
+<div class="empty">No transactions available yet.</div>
+</section>
 
-    </section>
+<h3 class="section-title">Account Information</h3>
+<section class="panel">
+<div class="info-row">
+<span>User ID</span>
+<span>Pending authentication</span>
+</div>
+<div class="info-row">
+<span>Account Number</span>
+<span>BS-USER-ID</span>
+</div>
+<div class="info-row">
+<span>Currency</span>
+<span>KR - KL Ringgit</span>
+</div>
+<div class="info-row">
+<span>Account Type</span>
+<span>Standard Account</span>
+</div>
+</section>
 
-    <h3 class="section-title">Quick Actions</h3>
+<div class="notice">
+<strong>Important Notice</strong>
+Bank Sentral is a virtual banking system for mlysa community platform. All balances and transactions are for game and community use only and do not represent real money.
+</div>
 
-    <div class="actions">
-
-        <button class="action-btn"
-                onclick="location.href='transfer.html'">
-            Transfer
-            <span>Send money to another player</span>
-        </button>
-
-        <button class="action-btn"
-                onclick="location.href='withdraw.html'">
-            Withdraw
-            <span>Submit a withdrawal request</span>
-        </button>
-
-    </div>
-
-    <h3 class="section-title">Transaction History</h3>
-
-    <section class="panel">
-        <h3>Recent Transactions</h3>
-
-        <div id="transactions">
-            <div class="empty">
-                No transactions available yet.
-            </div>
-        </div>
-    </section>
-
-    <h3 class="section-title">Important Information</h3>
-
-    <section class="panel">
-
-        <div class="notice">
-            <strong>Important Alert</strong>
-            <p>
-                Always verify recipient details before confirming
-                a transaction. Keep your account credentials private.
-            </p>
-        </div>
-
-        <div class="notice">
-            <strong>Account Information</strong>
-            <p>
-                Your balance and transactions are virtual game
-                currency within the Bank Sentral platform.
-                They do not represent real bank deposits.
-            </p>
-        </div>
-
-        <div class="notice">
-            <strong>Announcements</strong>
-            <p id="announcement">
-                No new announcements at this time.
-                Please check back later.
-            </p>
-        </div>
-
-    </section>
+<h3 class="section-title">Announcements</h3>
+<section class="panel">
+<div class="empty">No new announcements.</div>
+</section>
 
 </main>
 
 <footer>
-    Bank Sentral © 2026<br>
-    Virtual Financial Platform
+Bank Sentral © 2026<br>
+Virtual Financial Platform
 </footer>
 
 <script>
-function toggleMenu() {
-    const menu = document.getElementById("menuPanel");
-
-    menu.style.display =
-        menu.style.display === "block" ? "none" : "block";
+function toggleMenu(){
+document.getElementById("menu").classList.toggle("show");
 }
+
+document.addEventListener("click",function(event){
+const menu=document.getElementById("menu");
+const button=document.querySelector(".menu-btn");
+
+if(!menu.contains(event.target)&&!button.contains(event.target)){
+menu.classList.remove("show");
+}
+});
 </script>
 
 </body>
