@@ -1,0 +1,375 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#071a33">
+<title>Bank Sentral | Services</title>
+
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+
+body{
+font-family:Arial,sans-serif;
+color:#fff;
+min-height:100vh;
+background:
+radial-gradient(ellipse at 50% 0%,rgba(75,115,170,.22),transparent 55%),
+linear-gradient(145deg,#102c54,#071a33 65%,#061326);
+}
+
+header{
+background:rgba(5,20,42,.85);
+border-bottom:1px solid rgba(255,255,255,.15);
+padding:15px 20px;
+display:flex;
+align-items:center;
+justify-content:space-between;
+}
+
+.brand{display:flex;align-items:center;gap:12px}
+.logo{width:43px;height:43px;object-fit:contain}
+.brand h2{font-size:19px}
+.brand p{font-size:9px;color:#9db4d3;letter-spacing:1.5px;margin-top:3px}
+
+.back{
+color:#dceaff;
+text-decoration:none;
+font-size:13px;
+border:1px solid rgba(150,190,235,.3);
+padding:10px 13px;
+border-radius:9px;
+}
+
+.container{max-width:800px;margin:auto;padding:25px 18px 40px}
+
+.heading{margin-bottom:22px}
+.heading h1{font-size:25px;margin-bottom:7px}
+.heading p{font-size:13px;color:#a9bdd8}
+
+.tabs{
+display:grid;
+grid-template-columns:repeat(3,1fr);
+gap:9px;
+margin-bottom:20px;
+}
+
+.tab{
+padding:13px 5px;
+background:rgba(255,255,255,.06);
+border:1px solid rgba(160,195,235,.2);
+border-radius:10px;
+color:#dceaff;
+font-size:12px;
+font-weight:bold;
+cursor:pointer;
+}
+
+.tab.active{
+background:#eaf3ff;
+color:#102c54;
+border:1.5px solid #4b91dc;
+}
+
+.panel{
+display:none;
+background:rgba(10,31,58,.86);
+border:1px solid rgba(180,200,225,.2);
+border-radius:15px;
+padding:21px;
+}
+
+.panel.active{display:block}
+.panel h2{font-size:18px;margin-bottom:7px}
+.description{font-size:12px;color:#a9bdd8;margin-bottom:22px}
+
+label{
+display:block;
+font-size:12px;
+color:#c6d8ef;
+margin:16px 0 8px;
+}
+
+input,select,textarea{
+width:100%;
+padding:14px;
+border-radius:10px;
+border:1px solid rgba(115,165,220,.45);
+background:#f4f8ff;
+color:#102c54;
+font-size:14px;
+outline:none;
+}
+
+textarea{resize:vertical;min-height:85px}
+
+.primary{
+width:100%;
+margin-top:22px;
+padding:15px;
+border-radius:11px;
+background:linear-gradient(145deg,#fff,#eaf3ff);
+color:#102c54;
+border:1.5px solid #4b91dc;
+font-size:14px;
+font-weight:bold;
+cursor:pointer;
+}
+
+.notice{
+margin-top:17px;
+padding:13px;
+border-radius:10px;
+background:rgba(38,104,173,.14);
+border:1px solid rgba(100,165,235,.25);
+color:#d6e7fb;
+font-size:11px;
+line-height:1.6;
+}
+
+.info-row{
+display:flex;
+justify-content:space-between;
+gap:12px;
+padding:13px 0;
+border-bottom:1px solid rgba(255,255,255,.09);
+font-size:13px;
+}
+.info-row:last-child{border-bottom:0}
+.info-row span:first-child{color:#a9bdd8}
+.info-row span:last-child{text-align:right}
+
+.balance-card{
+background:linear-gradient(135deg,#173e70,#0b2445);
+border:1px solid rgba(160,195,235,.3);
+border-radius:13px;
+padding:20px;
+margin:18px 0;
+}
+.balance-card p{font-size:12px;color:#c4d7f1}
+.balance-card h3{font-size:30px;margin-top:10px}
+
+.empty{
+text-align:center;
+padding:25px 10px;
+color:#9eb3d0;
+font-size:13px;
+}
+
+.company-card{
+padding:17px;
+border:1px solid rgba(115,165,220,.25);
+background:rgba(30,75,125,.15);
+border-radius:12px;
+margin:15px 0;
+}
+
+footer{
+text-align:center;
+padding:25px 10px;
+color:#8198b7;
+font-size:11px;
+line-height:1.8;
+}
+
+@media(max-width:420px){
+.heading h1{font-size:22px}
+.panel{padding:17px}
+}
+</style>
+</head>
+
+<body>
+
+<header>
+<div class="brand">
+<img src="bs-logo-transparent.png" class="logo" alt="BS Logo">
+<div>
+<h2>Bank Sentral</h2>
+<p>ACCOUNT SERVICES</p>
+</div>
+</div>
+<a href="dashboard.html" class="back">Dashboard</a>
+</header>
+
+<main class="container">
+
+<div class="heading">
+<h1>Account Services</h1>
+<p>Manage your wallet, assistance and company services.</p>
+</div>
+
+<div class="tabs">
+<button class="tab active" onclick="showTab('wallet',this)">Wallet</button>
+<button class="tab" onclick="showTab('sos',this)">SOS Money</button>
+<button class="tab" onclick="showTab('company',this)">Company</button>
+</div>
+
+<!-- WALLET -->
+<section class="panel active" id="wallet">
+<h2>My Wallet</h2>
+<p class="description">Your Bank Sentral wallet overview.</p>
+
+<div class="balance-card">
+<p>Available Balance</p>
+<h3>KR 0.00</h3>
+</div>
+
+<div class="info-row">
+<span>Wallet ID</span>
+<span>Pending authentication</span>
+</div>
+<div class="info-row">
+<span>Currency</span>
+<span>KR - KL Ringgit</span>
+</div>
+<div class="info-row">
+<span>Wallet Status</span>
+<span>Pending setup</span>
+</div>
+
+<h2 style="margin-top:25px">Recent Activity</h2>
+<div class="empty">No wallet activity available.</div>
+
+<div class="notice">
+Wallet balance and activity will be displayed after the account database is connected.
+</div>
+</section>
+
+<!-- SOS MONEY -->
+<section class="panel" id="sos">
+<h2>SOS Money</h2>
+<p class="description">Submit a request for community assistance.</p>
+
+<div class="balance-card">
+<p>Monthly Assistance Limit</p>
+<h3>KR 2,000.00</h3>
+</div>
+
+<form onsubmit="submitDemo(event,'SOS Money')">
+<label>Request Amount (KR)</label>
+<input type="number" min="0.01" max="2000" step="0.01" placeholder="Enter amount" required>
+
+<label>Reason for Assistance</label>
+<select required>
+<option value="">Select a reason</option>
+<option>Emergency Assistance</option>
+<option>Personal Needs</option>
+<option>Community Support</option>
+<option>Other</option>
+</select>
+
+<label>Additional Information</label>
+<textarea placeholder="Explain your request..."></textarea>
+
+<button class="primary" type="submit">Submit SOS Request</button>
+</form>
+
+<div class="notice">
+All SOS Money requests are subject to management review and approval. The displayed limit is a proposed programme limit, not an active entitlement.
+</div>
+</section>
+
+<!-- COMPANY -->
+<section class="panel" id="company">
+<h2>Company Services</h2>
+<p class="description">Manage your virtual company information.</p>
+
+<div class="company-card">
+<h3>Company Overview</h3>
+<p style="font-size:12px;color:#a9bdd8;margin-top:7px">
+Create and manage your community company through Bank Sentral.
+</p>
+</div>
+
+<div class="info-row">
+<span>Company Name</span>
+<span>Not registered</span>
+</div>
+<div class="info-row">
+<span>Company ID</span>
+<span>Not available</span>
+</div>
+<div class="info-row">
+<span>Company Balance</span>
+<span>KR 0.00</span>
+</div>
+<div class="info-row">
+<span>Membership</span>
+<span>No members</span>
+</div>
+
+<form onsubmit="submitDemo(event,'Company Registration')">
+<label>Company Name</label>
+<input type="text" placeholder="Enter company name" required>
+
+<label>Company Description</label>
+<textarea placeholder="Describe your company..." required></textarea>
+
+<label>Company Category</label>
+<select required>
+<option value="">Select category</option>
+<option>Business</option>
+<option>Transport</option>
+<option>Retail</option>
+<option>Services</option>
+<option>Other</option>
+</select>
+
+<button class="primary" type="submit">Submit Company Registration</button>
+</form>
+
+<div class="notice">
+Company registration and membership features require management approval.
+</div>
+</section>
+
+</main>
+
+<footer>
+Bank Sentral © 2026<br>
+Account Services
+</footer>
+
+<script>
+function showTab(id,button){
+document.querySelectorAll(".panel").forEach(p=>{
+p.classList.remove("active");
+});
+
+document.querySelectorAll(".tab").forEach(t=>{
+t.classList.remove("active");
+});
+
+document.getElementById(id).classList.add("active");
+button.classList.add("active");
+history.replaceState(null,"","#"+id);
+}
+
+function submitDemo(event,type){
+event.preventDefault();
+alert(type+" is currently a frontend preview. No request has been saved or submitted.");
+}
+
+function openHashTab(){
+const id=location.hash.replace("#","");
+if(!id)return;
+
+const button=[...document.querySelectorAll(".tab")]
+.find(t=>{
+const label=t.textContent.toLowerCase();
+return label==="sos money" ? id==="sos" : label===id;
+});
+
+if(button && document.getElementById(id)){
+showTab(id,button);
+}
+}
+
+openHashTab();
+window.addEventListener("hashchange",openHashTab);
+</script>
+
+</body>
+</html>
