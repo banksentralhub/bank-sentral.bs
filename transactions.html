@@ -1,0 +1,306 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#071a33">
+<title>Bank Sentral | Transactions</title>
+
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+
+body{
+font-family:Arial,sans-serif;
+color:#fff;
+min-height:100vh;
+background:
+radial-gradient(ellipse at 50% 0%,rgba(75,115,170,.22),transparent 55%),
+linear-gradient(145deg,#102c54,#071a33 65%,#061326);
+}
+
+header{
+background:rgba(5,20,42,.85);
+border-bottom:1px solid rgba(255,255,255,.15);
+padding:15px 20px;
+display:flex;
+align-items:center;
+justify-content:space-between;
+}
+
+.brand{display:flex;align-items:center;gap:12px}
+.logo{width:43px;height:43px;object-fit:contain}
+.brand h2{font-size:19px}
+.brand p{font-size:9px;color:#9db4d3;letter-spacing:1.5px;margin-top:3px}
+
+.back{
+color:#dceaff;
+text-decoration:none;
+font-size:13px;
+border:1px solid rgba(150,190,235,.3);
+padding:10px 13px;
+border-radius:9px;
+}
+
+.container{max-width:800px;margin:auto;padding:25px 18px 40px}
+
+.heading{margin-bottom:22px}
+.heading h1{font-size:25px;margin-bottom:7px}
+.heading p{font-size:13px;color:#a9bdd8}
+
+.tabs{
+display:grid;
+grid-template-columns:repeat(3,1fr);
+gap:9px;
+margin-bottom:20px;
+}
+
+.tab{
+padding:13px 5px;
+background:rgba(255,255,255,.06);
+border:1px solid rgba(160,195,235,.2);
+border-radius:10px;
+color:#dceaff;
+font-size:12px;
+font-weight:bold;
+cursor:pointer;
+}
+
+.tab.active{
+background:#eaf3ff;
+color:#102c54;
+border:1.5px solid #4b91dc;
+}
+
+.panel{
+display:none;
+background:rgba(10,31,58,.86);
+border:1px solid rgba(180,200,225,.2);
+border-radius:15px;
+padding:21px;
+}
+
+.panel.active{display:block}
+
+.panel h2{font-size:18px;margin-bottom:7px}
+.description{font-size:12px;color:#a9bdd8;margin-bottom:22px}
+
+label{
+display:block;
+font-size:12px;
+color:#c6d8ef;
+margin:16px 0 8px;
+}
+
+input,select,textarea{
+width:100%;
+padding:14px;
+border-radius:10px;
+border:1px solid rgba(115,165,220,.45);
+background:#f4f8ff;
+color:#102c54;
+font-size:14px;
+outline:none;
+}
+
+input:focus,select:focus,textarea:focus{
+border-color:#65aaff;
+box-shadow:0 0 0 3px rgba(75,145,220,.15);
+}
+
+textarea{resize:vertical;min-height:85px}
+
+.primary{
+width:100%;
+margin-top:22px;
+padding:15px;
+border-radius:11px;
+background:linear-gradient(145deg,#ffffff,#eaf3ff);
+color:#102c54;
+border:1.5px solid #4b91dc;
+font-size:14px;
+font-weight:bold;
+cursor:pointer;
+box-shadow:0 4px 14px rgba(25,100,180,.12);
+}
+
+.primary:hover{
+background:#dcecff;
+border-color:#83bdff;
+}
+
+.notice{
+margin-top:17px;
+padding:13px;
+border-radius:10px;
+background:rgba(38,104,173,.14);
+border:1px solid rgba(100,165,235,.25);
+color:#d6e7fb;
+font-size:11px;
+line-height:1.6;
+}
+
+.history-empty{
+text-align:center;
+padding:35px 10px;
+color:#9eb3d0;
+font-size:13px;
+}
+
+.history-item{
+padding:15px 0;
+border-bottom:1px solid rgba(255,255,255,.1);
+font-size:13px;
+}
+
+.history-item:last-child{border-bottom:0}
+
+.history-item p{
+color:#a9bdd8;
+font-size:11px;
+margin-top:5px;
+}
+
+footer{
+text-align:center;
+padding:25px 10px;
+color:#8198b7;
+font-size:11px;
+}
+
+@media(max-width:420px){
+.heading h1{font-size:22px}
+.panel{padding:17px}
+}
+</style>
+</head>
+
+<body>
+
+<header>
+<div class="brand">
+<img src="bs-logo-transparent.png" class="logo" alt="BS Logo">
+<div>
+<h2>Bank Sentral</h2>
+<p>TRANSACTION CENTRE</p>
+</div>
+</div>
+<a href="dashboard.html" class="back">Dashboard</a>
+</header>
+
+<main class="container">
+
+<div class="heading">
+<h1>Transactions</h1>
+<p>Manage your Bank Sentral account activity.</p>
+</div>
+
+<div class="tabs">
+<button class="tab active" onclick="showTab('transfer',this)">Transfer</button>
+<button class="tab" onclick="showTab('withdraw',this)">Withdraw</button>
+<button class="tab" onclick="showTab('history',this)">History</button>
+</div>
+
+<section class="panel active" id="transfer">
+<h2>Transfer Funds</h2>
+<p class="description">Send KR to another Bank Sentral account.</p>
+
+<form onsubmit="demoMessage(event,'Transfer')">
+<label>Recipient Account Number</label>
+<input type="text" placeholder="BS-USER-ID" required>
+
+<label>Amount (KR)</label>
+<input type="number" min="0.01" step="0.01" placeholder="0.00" required>
+
+<label>Transfer Description</label>
+<textarea placeholder="Enter transfer description"></textarea>
+
+<button class="primary" type="submit">Continue Transfer</button>
+</form>
+
+<div class="notice">
+Transfers are subject to account verification and management approval.
+</div>
+</section>
+
+<section class="panel" id="withdraw">
+<h2>Withdraw Funds</h2>
+<p class="description">Submit a withdrawal request.</p>
+
+<form onsubmit="demoMessage(event,'Withdrawal')">
+<label>Withdrawal Amount (KR)</label>
+<input type="number" min="0.01" step="0.01" placeholder="0.00" required>
+
+<label>Withdrawal Method</label>
+<select required>
+<option value="">Select method</option>
+<option>Bank Sentral Wallet</option>
+<option>Management Processing</option>
+</select>
+
+<label>Reason</label>
+<textarea placeholder="Enter withdrawal reason"></textarea>
+
+<button class="primary" type="submit">Submit Request</button>
+</form>
+
+<div class="notice">
+Withdrawal requests are not processed automatically. They require management review.
+</div>
+</section>
+
+<section class="panel" id="history">
+<h2>Transaction History</h2>
+<p class="description">Review your recent account activity.</p>
+
+<div class="history-empty">
+No transaction records available yet.
+</div>
+</section>
+
+</main>
+
+<footer>
+Bank Sentral © 2026<br>
+Transaction Centre
+</footer>
+
+<script>
+function showTab(id,button){
+document.querySelectorAll(".panel").forEach(p=>{
+p.classList.remove("active");
+});
+
+document.querySelectorAll(".tab").forEach(t=>{
+t.classList.remove("active");
+});
+
+document.getElementById(id).classList.add("active");
+button.classList.add("active");
+
+history.replaceState(null,"","#"+id);
+}
+
+function demoMessage(event,type){
+event.preventDefault();
+alert(type+" is currently a frontend preview. No transaction has been submitted.");
+}
+
+function openHashTab(){
+const id=location.hash.replace("#","");
+if(!id)return;
+
+const button=[...document.querySelectorAll(".tab")]
+.find(t=>t.textContent.toLowerCase()===id);
+
+if(button && document.getElementById(id)){
+showTab(id,button);
+}
+}
+
+openHashTab();
+window.addEventListener("hashchange",openHashTab);
+</script>
+
+</body>
+</html>
+
