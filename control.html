@@ -1,0 +1,361 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#071a33">
+<title>Bank Sentral | Control Centre</title>
+
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+
+body{
+font-family:Arial,sans-serif;
+color:#fff;
+min-height:100vh;
+background:
+radial-gradient(ellipse at 50% 0%,rgba(75,115,170,.22),transparent 55%),
+linear-gradient(145deg,#102c54,#071a33 65%,#061326);
+}
+
+header{
+background:rgba(5,20,42,.85);
+border-bottom:1px solid rgba(255,255,255,.15);
+padding:15px 20px;
+display:flex;
+align-items:center;
+justify-content:space-between;
+}
+
+.brand{display:flex;align-items:center;gap:12px}
+.logo{width:43px;height:43px;object-fit:contain}
+.brand h2{font-size:19px}
+.brand p{font-size:9px;color:#9db4d3;letter-spacing:1.5px;margin-top:3px}
+
+.back{
+color:#dceaff;
+text-decoration:none;
+font-size:13px;
+border:1px solid rgba(150,190,235,.3);
+padding:10px 13px;
+border-radius:9px;
+}
+
+.container{max-width:800px;margin:auto;padding:25px 18px 40px}
+
+.heading{margin-bottom:22px}
+.heading h1{font-size:25px;margin-bottom:7px}
+.heading p{font-size:13px;color:#a9bdd8}
+
+.tabs{
+display:grid;
+grid-template-columns:repeat(3,1fr);
+gap:9px;
+margin-bottom:20px;
+}
+
+.tab{
+padding:13px 5px;
+background:rgba(255,255,255,.06);
+border:1px solid rgba(160,195,235,.2);
+border-radius:10px;
+color:#dceaff;
+font-size:12px;
+font-weight:bold;
+cursor:pointer;
+}
+
+.tab.active{
+background:#eaf3ff;
+color:#102c54;
+border:1.5px solid #4b91dc;
+}
+
+.panel{
+display:none;
+background:rgba(10,31,58,.86);
+border:1px solid rgba(180,200,225,.2);
+border-radius:15px;
+padding:21px;
+}
+
+.panel.active{display:block}
+.panel h2{font-size:18px;margin-bottom:7px}
+.description{font-size:12px;color:#a9bdd8;margin-bottom:20px}
+
+label{
+display:block;
+font-size:12px;
+color:#c6d8ef;
+margin:16px 0 8px;
+}
+
+input,select,textarea{
+width:100%;
+padding:14px;
+border-radius:10px;
+border:1px solid rgba(115,165,220,.45);
+background:#f4f8ff;
+color:#102c54;
+font-size:14px;
+outline:none;
+}
+
+textarea{resize:vertical;min-height:85px}
+
+.primary{
+width:100%;
+margin-top:22px;
+padding:15px;
+border-radius:11px;
+background:linear-gradient(145deg,#fff,#eaf3ff);
+color:#102c54;
+border:1.5px solid #4b91dc;
+font-size:14px;
+font-weight:bold;
+cursor:pointer;
+}
+
+.info-row{
+display:flex;
+justify-content:space-between;
+gap:12px;
+padding:13px 0;
+border-bottom:1px solid rgba(255,255,255,.09);
+font-size:13px;
+}
+.info-row:last-child{border-bottom:0}
+.info-row span:first-child{color:#a9bdd8}
+.info-row span:last-child{text-align:right}
+
+.card{
+padding:17px;
+border:1px solid rgba(115,165,220,.25);
+background:rgba(30,75,125,.15);
+border-radius:12px;
+margin:15px 0;
+}
+
+.card p{
+font-size:12px;
+color:#a9bdd8;
+margin-top:7px;
+line-height:1.6;
+}
+
+.notice{
+margin-top:17px;
+padding:13px;
+border-radius:10px;
+background:rgba(38,104,173,.14);
+border:1px solid rgba(100,165,235,.25);
+color:#d6e7fb;
+font-size:11px;
+line-height:1.6;
+}
+
+.status{
+display:inline-block;
+font-size:11px;
+color:#c4d7f1;
+background:rgba(75,145,220,.15);
+border:1px solid rgba(100,165,235,.25);
+padding:6px 9px;
+border-radius:7px;
+}
+
+.empty{
+text-align:center;
+padding:25px 10px;
+color:#9eb3d0;
+font-size:13px;
+}
+
+footer{
+text-align:center;
+padding:25px 10px;
+color:#8198b7;
+font-size:11px;
+line-height:1.8;
+}
+
+@media(max-width:420px){
+.heading h1{font-size:22px}
+.panel{padding:17px}
+.tab{font-size:11px}
+}
+</style>
+</head>
+
+<body>
+
+<header>
+<div class="brand">
+<img src="bs-logo-transparent.png" class="logo" alt="BS Logo">
+<div>
+<h2>Bank Sentral</h2>
+<p>CONTROL CENTRE</p>
+</div>
+</div>
+<a href="dashboard.html" class="back">Dashboard</a>
+</header>
+
+<main class="container">
+
+<div class="heading">
+<h1>Control Centre</h1>
+<p>Manage your vaults, management access and account settings.</p>
+</div>
+
+<div class="tabs">
+<button class="tab active" onclick="showTab('vaults',this)">Vaults</button>
+<button class="tab" onclick="showTab('management',this)">Management</button>
+<button class="tab" onclick="showTab('settings',this)">Settings</button>
+</div>
+
+<!-- VAULTS -->
+<section class="panel active" id="vaults">
+<h2>My Vaults</h2>
+<p class="description">Organise and manage your virtual funds.</p>
+
+<div class="card">
+<h3>Personal Vault</h3>
+<p>Keep your virtual funds organised in your personal vault.</p>
+<div class="info-row">
+<span>Vault Balance</span>
+<span>KR 0.00</span>
+</div>
+<div class="info-row">
+<span>Vault Status</span>
+<span class="status">Not Activated</span>
+</div>
+</div>
+
+<div class="card">
+<h3>Vault Activity</h3>
+<div class="empty">No vault activity available.</div>
+</div>
+
+<div class="notice">
+Vault deposits and withdrawals will be enabled after backend and database integration.
+</div>
+</section>
+
+<!-- MANAGEMENT -->
+<section class="panel" id="management">
+<h2>Management Access</h2>
+<p class="description">Management and staff administration.</p>
+
+<div class="card">
+<h3>Management Portal</h3>
+<p>Access to management features is restricted to authorised staff.</p>
+<div class="info-row">
+<span>Access Status</span>
+<span class="status">Authentication Required</span>
+</div>
+</div>
+
+<form onsubmit="submitDemo(event,'Staff Access Request')">
+<label>Staff User ID</label>
+<input type="text" placeholder="Enter your User ID" required>
+
+<label>Management Access Code</label>
+<input type="password" placeholder="Enter access code" required>
+
+<button class="primary" type="submit">Continue</button>
+</form>
+
+<div class="notice">
+Management access must be verified by the Bank Sentral backend. A code entered here is not verified by this frontend preview.
+</div>
+</section>
+
+<!-- SETTINGS -->
+<section class="panel" id="settings">
+<h2>Account Settings</h2>
+<p class="description">Your profile and account preferences.</p>
+
+<div class="info-row">
+<span>Account Number</span>
+<span>BS-USER-ID</span>
+</div>
+<div class="info-row">
+<span>User ID</span>
+<span>Pending authentication</span>
+</div>
+<div class="info-row">
+<span>Account Status</span>
+<span class="status">Pending Authentication</span>
+</div>
+<div class="info-row">
+<span>Currency</span>
+<span>KR - KL Ringgit</span>
+</div>
+
+<form onsubmit="submitDemo(event,'Profile Update')">
+<label>Display Name</label>
+<input type="text" placeholder="Enter display name">
+
+<label>Email Address</label>
+<input type="email" placeholder="Enter email address">
+
+<label>Language</label>
+<select>
+<option>English</option>
+<option>Malay</option>
+</select>
+
+<button class="primary" type="submit">Save Changes</button>
+</form>
+
+<div class="notice">
+Profile changes will only be saved after secure account services are connected.
+</div>
+</section>
+
+</main>
+
+<footer>
+Bank Sentral © 2026<br>
+Control Centre
+</footer>
+
+<script>
+function showTab(id,button){
+document.querySelectorAll(".panel").forEach(p=>{
+p.classList.remove("active");
+});
+
+document.querySelectorAll(".tab").forEach(t=>{
+t.classList.remove("active");
+});
+
+document.getElementById(id).classList.add("active");
+button.classList.add("active");
+history.replaceState(null,"","#"+id);
+}
+
+function submitDemo(event,type){
+event.preventDefault();
+alert(type+" is currently a frontend preview. No changes have been saved.");
+}
+
+function openHashTab(){
+const id=location.hash.replace("#","");
+if(!id)return;
+
+const button=[...document.querySelectorAll(".tab")]
+.find(t=>t.textContent.toLowerCase()===id);
+
+if(button && document.getElementById(id)){
+showTab(id,button);
+}
+}
+
+openHashTab();
+window.addEventListener("hashchange",openHashTab);
+</script>
+
+</body>
+</html>
+
