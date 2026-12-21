@@ -1,0 +1,402 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#071a33">
+<title>Bank Sentral | Login</title>
+
+<style>
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  min-height: 100vh;
+  font-family: Arial, sans-serif;
+  color: #fff;
+  background:
+    radial-gradient(ellipse at 50% 0%, rgba(75,115,170,.22), transparent 55%),
+    linear-gradient(145deg,#102c54,#071a33 65%,#061326);
+}
+
+/* HEADER */
+header {
+  min-height: 76px;
+  padding: 10px 7%;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  background: rgba(5,20,42,.85);
+  border-bottom: 1px solid rgba(255,255,255,.2);
+}
+
+.brand {
+  display: flex;
+  align-items: center;
+  gap: 13px;
+}
+
+.logo-header {
+  width: 58px;
+  height: 58px;
+  object-fit: contain;
+}
+
+.brand-name {
+  font-size: 17px;
+  font-weight: bold;
+  letter-spacing: 1px;
+}
+
+.brand-sub {
+  font-size: 9px;
+  color: #aab8ca;
+  letter-spacing: 1.5px;
+  margin-top: 5px;
+}
+
+.menu {
+  font-size: 25px;
+  color: white;
+}
+
+/* MAIN */
+main {
+  min-height: calc(100vh - 76px);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 35px 16px;
+}
+
+/* LOGIN CARD */
+.login-card {
+  width: 100%;
+  max-width: 420px;
+  padding: 35px 27px;
+  text-align: center;
+  border: 1px solid rgba(180,200,225,.2);
+  border-radius: 14px;
+  background: rgba(10,31,58,.9);
+  box-shadow: 0 20px 55px rgba(0,0,0,.3);
+}
+
+.login-logo {
+  width: 110px;
+  height: 110px;
+  object-fit: contain;
+  margin-bottom: 18px;
+}
+
+h1 {
+  font-size: 23px;
+  font-weight: 700;
+}
+
+.subtitle {
+  color: #aab8ca;
+  font-size: 13px;
+  line-height: 1.7;
+  margin: 13px 0 25px;
+}
+
+.divider {
+  width: 55px;
+  height: 2px;
+  background: rgba(255,255,255,.7);
+  margin: 20px auto;
+}
+
+/* ROBLOX BUTTON */
+.roblox-btn {
+  width: 100%;
+  padding: 15px;
+  border: none;
+  border-radius: 7px;
+  background: #fff;
+  color: #152944;
+  font-size: 15px;
+  font-weight: bold;
+  cursor: pointer;
+  transition: .2s;
+}
+
+.roblox-btn:hover {
+  background: #dfe7f1;
+  transform: translateY(-1px);
+}
+
+.security-note {
+  color: #91a2b8;
+  font-size: 11px;
+  line-height: 1.7;
+  margin-top: 18px;
+}
+
+/* INFORMATION */
+.info-area {
+  width: 100%;
+  max-width: 420px;
+  margin-top: 18px;
+}
+
+.info {
+  margin-bottom: 11px;
+  overflow: hidden;
+  border: 1px solid rgba(180,200,225,.18);
+  border-radius: 9px;
+  background: rgba(10,31,58,.88);
+}
+
+.info summary {
+  padding: 16px;
+  cursor: pointer;
+  list-style: none;
+  font-size: 13px;
+  font-weight: bold;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.info summary::-webkit-details-marker {
+  display: none;
+}
+
+.info summary::after {
+  content: "+";
+  font-size: 19px;
+  color: #b9c8dc;
+}
+
+.info[open] summary::after {
+  content: "−";
+}
+
+.content {
+  padding: 0 16px 17px;
+  color: #b8c5d5;
+  font-size: 12px;
+  line-height: 1.9;
+}
+
+.warning {
+  border-left: 3px solid #d6ad45;
+}
+
+.announcement {
+  border-left: 3px solid #729acb;
+}
+
+.guide {
+  border-left: 3px solid #8da7c8;
+}
+
+/* DISCORD */
+.discord-box {
+  padding: 18px;
+  margin-top: 14px;
+  text-align: center;
+  border: 1px solid rgba(180,200,225,.18);
+  border-radius: 10px;
+  background: rgba(10,31,58,.9);
+}
+
+.discord-box h3 {
+  font-size: 14px;
+  margin-bottom: 8px;
+}
+
+.discord-box p {
+  color: #aab8ca;
+  font-size: 12px;
+  line-height: 1.6;
+  margin-bottom: 14px;
+}
+
+.discord-btn {
+  display: block;
+  padding: 13px;
+  border-radius: 7px;
+  background: #fff;
+  color: #152944;
+  font-size: 13px;
+  font-weight: bold;
+  text-decoration: none;
+}
+
+footer {
+  margin-top: 25px;
+  text-align: center;
+  color: #8192a8;
+  font-size: 10px;
+  letter-spacing: .5px;
+  line-height: 1.8;
+}
+
+.logo-header,
+.login-logo {
+    object-fit: contain;
+    border-radius: 14px;
+    overflow: hidden;
+    background: transparent;
+    mix-blend-mode: lighten;
+}
+
+.logo-header {
+    width: 65px;
+    height: 45px;
+}
+
+.login-logo {
+    display: block;
+    width: 115px;
+    height: 75px;
+}
+
+.login-bs-text {
+    font-size: 48px;
+    font-weight: 900;
+    color: #ffffff;
+    text-align: center;
+    letter-spacing: -3px;
+    margin-bottom: 25px;
+}
+
+.logo-header {
+    border-radius: 3px;
+    object-fit: contain;
+}
+
+.login-logo {
+    display: block;
+    width: 150px;
+    height: auto;
+    margin: 0 auto 25px;
+    object-fit: contain;
+    background: transparent;
+    border: none;
+    box-shadow: none;
+}
+  
+</style>
+</head>
+
+<body>
+
+<header>
+  <div class="brand">
+    <img src="bs-logo-transparent.png" class="logo-header" alt="BS">
+
+    <div>
+      <div class="brand-name">BANK SENTRAL</div>
+      <div class="brand-sub">DIGITAL FINANCIAL PLATFORM</div>
+    </div>
+  </div>
+
+  <div class="menu">⋮</div>
+</header>
+
+<main>
+
+  <!-- LOGIN -->
+  <section class="login-card">
+
+    <img src="bs-wordmark-transparent.png" class="login-logo" alt="BS">
+
+    <h1>Welcome to Bank Sentral</h1>
+
+    <div class="divider"></div>
+
+    <p class="subtitle">
+      Access your Bank Sentral account securely
+      using your Roblox account.
+    </p>
+
+    <button class="roblox-btn" onclick="robloxLogin()">
+      Continue with Roblox
+    </button>
+
+    <p class="security-note">
+      Secure authentication through Roblox.
+      Never share your Roblox password with anyone.
+    </p>
+
+  </section>
+
+  <!-- INFORMATION -->
+  <section class="info-area">
+
+    <details class="info announcement" open>
+      <summary>Announcement & Notifications</summary>
+      <div class="content">
+        <strong>Welcome to Bank Sentral.</strong><br>
+        Our digital community platform is currently
+        under development. Official announcements
+        and service updates will appear here.
+      </div>
+    </details>
+
+    <details class="info warning">
+      <summary>Important Security Warning</summary>
+      <div class="content">
+        • Never share your Roblox password.<br>
+        • Never share your verification codes.<br>
+        • Avoid suspicious links claiming to be Bank Sentral.<br>
+        • Only use the official login page.<br>
+        • Report suspicious account activity to support.
+      </div>
+    </details>
+
+    <details class="info guide">
+      <summary>How to Login</summary>
+      <div class="content">
+        <strong>Step 1:</strong> Press Continue with Roblox.<br>
+        <strong>Step 2:</strong> You will be redirected to
+        the official Roblox authentication page.<br>
+        <strong>Step 3:</strong> Review and approve the
+        requested access.<br>
+        <strong>Step 4:</strong> Return to Bank Sentral
+        after successful authentication.
+      </div>
+    </details>
+
+    <div class="discord-box">
+      <h3>Need Help?</h3>
+      <p>
+        For assistance, reports or important enquiries,
+        visit our official Discord community.
+      </p>
+
+      <a class="discord-btn"
+         href="https://discord.gg/s4aqkWEwCK"
+         target="_blank"
+         rel="noopener noreferrer">
+        Join Our Discord Server
+      </a>
+    </div>
+
+  </section>
+
+  <footer>
+    © 2026 BANK SENTRAL<br>
+    DIGITAL COMMUNITY PLATFORM
+  </footer>
+
+</main>
+
+<script>
+function robloxLogin() {
+  alert(
+    "Roblox authentication is not connected yet. Please wait for the official login integration."
+  );
+}
+</script>
+
+</body>
+</html>
